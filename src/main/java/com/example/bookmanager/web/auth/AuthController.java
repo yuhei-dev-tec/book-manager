@@ -39,6 +39,7 @@ public class AuthController {
         try {
             userService.registerUser(form.getEmail(), form.getPassword());
         } catch (IllegalArgumentException e){
+            model.addAttribute("errorMessage", e.getMessage());
             return "signup";
         }
 

@@ -6,6 +6,9 @@
 </head>
 <body>
 <h2>新規ユーザー登録</h2>
+<div th:if="${errorMessage}" style="color: : red;">
+    <p th:text="${errorMessage}">(error)</p>
+</div>
 
 <form th:action="@{/signup}" th:object="${signupForm}" method="post">
     <div>
